@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Channel — Moiz Uddin</title>
+  <link rel="stylesheet" href="page.css">
+  <style>
+    .research-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .research-card {
+      padding: 26px 24px;
+      position: relative;
+    }
+
+    .rc-orange { border-top: 4px solid #d08010; }
+    .rc-red    { border-top: 4px solid var(--red); }
+    .rc-blue   { border-top: 4px solid var(--blue); }
+
+    .rc-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 6px;
+    }
+
+    .rc-title {
+      font-weight: 900; font-size: 1.15rem;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+
+    .rc-type {
+      font-weight: 800; font-size: 0.63rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: var(--r-pill); border: 1.5px solid;
+    }
+
+    .type-sim      { color: var(--red);  background: var(--red-dim);  border-color: rgba(220,46,46,0.25); }
+    .type-nlp      { color: var(--blue); background: var(--blue-dim); border-color: rgba(46,143,228,0.3); }
+    .type-analysis { color: #d08010; background: rgba(208,128,16,0.1); border-color: rgba(208,128,16,0.28); }
+
+    .rc-org {
+      font-weight: 800; font-size: 0.88rem;
+      color: var(--blue); margin-bottom: 14px;
+    }
+
+    .rc-period {
+      font-weight: 700; font-size: 0.72rem;
+      color: var(--text-dim); margin-bottom: 14px;
+    }
+
+    .rc-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .rc-bullets li {
+      display: flex; gap: 10px;
+      font-size: 0.88rem; line-height: 1.65;
+      color: var(--text-muted); font-weight: 600;
+    }
+
+    .rc-bullets li::before {
+      content: '▶'; color: var(--blue);
+      font-size: 0.52rem; flex-shrink: 0; margin-top: 5px;
+    }
+
+    .rc-findings {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+
+    .finding-pill {
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(240,244,252,0.75));
+      border: 1.5px solid rgba(255,255,255,0.85);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1), var(--inset);
+      padding: 12px 10px;
+      text-align: center;
+      transition: transform 0.18s cubic-bezier(0.34,1.3,0.64,1);
+    }
+
+    .finding-pill:hover { transform: translateY(-3px) scale(1.03); }
+
+    .fp-val {
+      font-weight: 900; font-size: 1.4rem;
+      line-height: 1; display: block; margin-bottom: 3px;
+    }
+
+    .fp-val.orange { color: #d08010; }
+    .fp-val.blue   { color: var(--blue); }
+    .fp-val.red    { color: var(--red); }
+
+    .fp-lbl {
+      font-weight: 700; font-size: 0.6rem;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-dim); display: block;
+    }
+
+    .rc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <a href="../index.html" class="back-btn">◀ Wii Menu</a>
+    <span class="topbar-title">Research Channel</span>
+    <span class="topbar-badge badge-blue" style="color:#d08010;background:rgba(208,128,16,0.1);border-color:rgba(208,128,16,0.28);">🔬 Research</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <span class="pg-num">06</span>
+      <h1 class="pg-title">Research</h1>
+      <div class="pg-line"></div>
+    </div>
+
+    <div class="research-grid">
+
+      <!-- GenAI Critical Thinking -->
+      <div class="wii-card research-card rc-red reveal rd1">
+        <div class="rc-header">
+          <div class="rc-title">GenAI & Critical Thinking</div>
+          <span class="rc-type type-sim">Agent Simulation</span>
+        </div>
+        <div class="rc-org">Pelerei LLC</div>
+        <div class="rc-period">2024</div>
+
+        <div class="rc-findings">
+          <div class="finding-pill">
+            <span class="fp-val red">400</span>
+            <span class="fp-lbl">simulated students</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val red">4</span>
+            <span class="fp-lbl">learning scenarios</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val red">+33.6%</span>
+            <span class="fp-lbl">high-confidence gain</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val red">−36.7%</span>
+            <span class="fp-lbl">low-confidence loss</span>
+          </div>
+        </div>
+
+        <ul class="rc-bullets">
+          <li>Built a Python agent simulation modeling GenAI's impact on critical thinking across 400 student agents and 4 distinct learning scenarios.</li>
+          <li>Key finding: self-confidence was the pivotal variable — high-confidence students gained +33.6% critical thinking improvement, while low-confidence students regressed −36.7%.</li>
+          <li>Demonstrated that GenAI tools amplify existing cognitive tendencies rather than uniformly improving or degrading critical thinking.</li>
+        </ul>
+
+        <div class="rc-tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Agent Simulation</span>
+          <span class="tag">Behavioral Research</span>
+        </div>
+      </div>
+
+      <!-- ISP Sentiment Analysis -->
+      <div class="wii-card research-card rc-blue reveal rd2">
+        <div class="rc-header">
+          <div class="rc-title">ISP Sentiment Gap Analysis</div>
+          <span class="rc-type type-nlp">NLP Research</span>
+        </div>
+        <div class="rc-org">Astound Broadband</div>
+        <div class="rc-period">2025</div>
+
+        <div class="rc-findings">
+          <div class="finding-pill">
+            <span class="fp-val blue">14K+</span>
+            <span class="fp-lbl">reviews analyzed</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val blue">266</span>
+            <span class="fp-lbl">Reddit posts</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val blue">−0.15</span>
+            <span class="fp-lbl">Reddit sentiment</span>
+          </div>
+          <div class="finding-pill">
+            <span class="fp-val blue">+0.81</span>
+            <span class="fp-lbl">Google sentiment</span>
+          </div>
+        </div>
+
+        <ul class="rc-bullets">
+          <li>Engineered a dual-source real-time sentiment platform combining Reddit (PRAW, 266 posts) with a Google Reviews pipeline (3,270 reviews, 43 locations).</li>
+          <li>Built a custom VADER lexicon with 57 ISP-specific terms to improve domain accuracy, surfacing a −0.15 Reddit vs. +0.81 Google sentiment gap.</li>
+          <li>Scraped and NLP-analyzed 14K+ customer reviews across 4 ISP competitors to identify churn drivers in the 18–35 demographic; presented findings to VP of Marketing and C-suite.</li>
+        </ul>
+
+        <div class="rc-tags">
+          <span class="tag">Python</span>
+          <span class="tag">VADER NLP</span>
+          <span class="tag">PRAW</span>
+          <span class="tag">BeautifulSoup4</span>
+          <span class="tag">Sentiment Analysis</span>
+        </div>
+      </div>
+
+      <!-- Civic Participation Risk Index -->
+      <div class="wii-card research-card rc-orange reveal rd3">
+        <div class="rc-header">
+          <div class="rc-title">Civic Participation Risk Index</div>
+          <span class="rc-type type-analysis">Data Analysis</span>
+        </div>
+        <div class="rc-org">Southern Poverty Law Center — via iConsultancy</div>
+        <div class="rc-period">2024</div>
+
+        <ul class="rc-bullets">
+          <li>Constructed a weighted county-level risk index for the SPLC to identify and prioritize counties at risk of low civic participation.</li>
+          <li>Designed Tableau dashboards enabling SPLC analysts to visualize and act on risk scores across hundreds of counties.</li>
+          <li>Applied data modeling techniques to combine demographic, historical, and socioeconomic variables into a single composite risk metric.</li>
+        </ul>
+
+        <div class="rc-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Data Modeling</span>
+          <span class="tag">Policy Research</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="page.js"></script>
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+<script src="../chatbot.js"></script>
+</body>
+</html>

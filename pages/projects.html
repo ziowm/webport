@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Channel — Moiz Uddin</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Projects Channel grid ── */
+
+    .section-divider {
+      display: flex; align-items: center; gap: 14px;
+      margin: 0 0 20px 0;
+    }
+
+    .section-label {
+      font-weight: 900; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--red); background: var(--red-dim);
+      border: 1.5px solid rgba(220,46,46,0.22);
+      border-radius: var(--r-pill); padding: 3px 14px;
+      flex-shrink: 0;
+    }
+
+    .section-line {
+      flex: 1; height: 2px;
+      background: linear-gradient(90deg, rgba(220,46,46,0.2), transparent);
+      border-radius: 2px;
+    }
+
+    /* Channel grid — mimics Wii layout */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 1.5vw, 16px);
+      margin-bottom: 32px;
+    }
+
+    @media(max-width: 640px) { .proj-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width: 380px) { .proj-grid { grid-template-columns: 1fr; } }
+
+    /* Individual project channel tile */
+    .proj-chan {
+      border-radius: 16px;
+      border: 2.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18),
+                  inset 0 1px 0 rgba(255,255,255,0.82);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34,1.4,0.64,1),
+                  box-shadow 0.16s ease;
+      min-height: 180px;
+    }
+
+    /* Top gloss */
+    .proj-chan::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.7) 0%,
+        rgba(255,255,255,0.1) 65%,
+        transparent 100%);
+      border-radius: 14px 14px 0 0;
+      pointer-events: none; z-index: 4;
+    }
+
+    .proj-chan:hover {
+      transform: translateY(-6px) scale(1.025);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.22),
+                  inset 0 1px 0 rgba(255,255,255,0.88);
+      z-index: 10;
+    }
+
+    .proj-chan:active { transform: scale(0.97); }
+
+    /* Colour themes */
+    .pc-blue   { background: linear-gradient(155deg, #7cc4f8 0%, #3898e8 45%, #1868c0 100%); }
+    .pc-green  { background: linear-gradient(155deg, #7de89a 0%, #28b04c 45%, #0e7030 100%); }
+    .pc-orange { background: linear-gradient(155deg, #ffde78 0%, #f5a020 45%, #c06800 100%); }
+    .pc-red    { background: linear-gradient(155deg, #f88080 0%, #e02828 45%, #a01010 100%); }
+    .pc-teal   { background: linear-gradient(155deg, #60e0ee 0%, #18aac8 45%, #066480 100%); }
+    .pc-purple { background: linear-gradient(155deg, #d490e8 0%, #9840c8 45%, #5820808 100%); }
+
+    /* Span 2 columns for featured */
+    .pc-featured { grid-column: span 2; }
+
+    /* ── Channel inner content ── */
+    .pc-art {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 16px 8px;
+      position: relative; z-index: 3;
+    }
+
+    .pc-icon-big {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+      animation: iconFloat 3.5s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%       { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .pc-icon-big:nth-child(2) { animation-delay: 0.4s; }
+    .pc-icon-big:nth-child(3) { animation-delay: 0.8s; }
+
+    .pc-art-row {
+      display: flex; gap: 10px; align-items: flex-end;
+    }
+
+    /* Featured art: stat badge + icon side by side */
+    .pc-art-featured {
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap; justify-content: center;
+    }
+
+    .pc-stat-bubble {
+      background: rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .pc-stat-val {
+      font-weight: 900;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: #fff;
+      display: block;
+      line-height: 1;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .pc-stat-lbl {
+      font-size: clamp(0.55rem, 0.9vw, 0.68rem);
+      font-weight: 800;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* ── Channel label bar at bottom ── */
+    .pc-bar {
+      background: rgba(0,0,0,0.18);
+      backdrop-filter: blur(6px);
+      border-top: 1.5px solid rgba(255,255,255,0.2);
+      padding: 9px 14px;
+      position: relative; z-index: 5;
+    }
+
+    .pc-name {
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+      color: #fff;
+      letter-spacing: -0.01em;
+      display: block;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      margin-bottom: 3px;
+    }
+
+    .pc-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 4px;
+    }
+
+    .pc-badge {
+      font-weight: 800; font-size: 0.55rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 2px 8px;
+    }
+
+    .pc-links {
+      display: flex; gap: 5px;
+    }
+
+    .pc-link {
+      width: 24px; height: 24px;
+      background: rgba(255,255,255,0.88);
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; color: rgba(40,50,70,0.8);
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.14s;
+      position: relative; overflow: hidden;
+      z-index: 6;
+    }
+
+    /* Gloss on link buttons */
+    .pc-link::before {
+      content: '';
+      position: absolute; top:0; left:0; right:0; height:50%;
+      background: rgba(255,255,255,0.5); border-radius: 50% 50% 0 0;
+      pointer-events: none;
+    }
+
+    .pc-link:hover {
+      background: #fff;
+      transform: scale(1.2);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+
+    /* ── Mini stack tags ── */
+    .pc-stack {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      padding: 0 14px 10px;
+      position: relative; z-index: 5;
+    }
+
+    .pc-tag {
+      font-size: 0.52rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 2px 7px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Consulting channels (lighter, card-like) ── */
+    .pc-card {
+      background: var(--card);
+      border-color: var(--card-border);
+      border-radius: var(--r);
+    }
+
+    .pc-card .pc-art { flex: none; padding: 16px 18px 0; }
+    .pc-card .pc-bar { background: rgba(0,0,0,0.04); border-top: 1.5px solid rgba(0,0,0,0.06); }
+    .pc-card .pc-name { color: var(--text); text-shadow: none; }
+    .pc-card .pc-badge { color: var(--text-muted); background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
+    .pc-card .pc-stack { padding: 0 14px 12px; }
+    .pc-card .pc-tag { color: var(--text-muted); background: linear-gradient(180deg,#fff,#eef0f8); border-color: var(--grey); }
+    .pc-card .pc-link { background: linear-gradient(180deg,#fff,#eef2fa); color: var(--text-muted); }
+
+    .pc-card-icon {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
+    }
+
+    .pc-card-desc {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 8px 18px 0;
+      position: relative; z-index: 5;
+    }
+
+    /* ── GitHub CTA button ── */
+    .github-cta {
+      display: flex; justify-content: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <a href="../index.html" class="back-btn"><i class="fas fa-chevron-left"></i> Wii Menu</a>
+    <span class="topbar-title">Projects Channel</span>
+    <span class="topbar-badge badge-green">Projects</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <span class="pg-num">03</span>
+      <h1 class="pg-title">Projects</h1>
+      <div class="pg-line"></div>
+    </div>
+
+    <!-- ── Software Engineering ── -->
+    <div class="section-divider reveal">
+      <span class="section-label">Software Engineering</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="proj-grid">
+
+      <!-- Astound Review Tracker — featured, blue -->
+      <div class="proj-chan pc-blue pc-featured reveal rd1">
+        <div class="pc-art">
+          <div class="pc-art-featured">
+            <span class="pc-icon-big">📊</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">$11K</span>
+                <span class="pc-stat-lbl">/ qtr saved</span>
+              </div>
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">50+</span>
+                <span class="pc-stat-lbl">locations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">JavaScript</span>
+          <span class="pc-tag">Chart.js</span>
+          <span class="pc-tag">Yext API</span>
+          <span class="pc-tag">Netlify</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">Astound Review Tracker</span>
+          <div class="pc-meta">
+            <span class="pc-badge">💰 ~$11K/qtr · 50+ locations</span>
+            <div class="pc-links">
+              <a href="https://github.com/ziowm/Astound-Google-Review-Tracker" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://astoundgoogle.netlify.app" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="Live"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TaskFlow — green -->
+      <div class="proj-chan pc-green reveal rd2">
+        <div class="pc-art">
+          <div class="pc-art-row">
+            <span class="pc-icon-big">⚙️</span>
+            <span class="pc-icon-big" style="font-size:1.4rem;">🔄</span>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">Flask</span>
+          <span class="pc-tag">Redis</span>
+          <span class="pc-tag">Docker</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">TaskFlow</span>
+          <div class="pc-meta">
+            <span class="pc-badge">🟢 Live · Fly.io</span>
+            <div class="pc-links">
+              <a href="https://github.com/ziowm/TaskFlow" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://taskflow-api-moiz.fly.dev" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="Live"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NFL Predictor — orange -->
+      <div class="proj-chan pc-orange reveal rd3">
+        <div class="pc-art">
+          <div class="pc-art-row">
+            <span class="pc-icon-big">🧠</span>
+            <span class="pc-icon-big" style="font-size:1.4rem;">🏈</span>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">XGBoost</span>
+          <span class="pc-tag">scikit-learn</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">NFL Matchup Predictor</span>
+          <div class="pc-meta">
+            <span class="pc-badge">📈 71% acc · 1,280+ games</span>
+            <div class="pc-links">
+              <a href="https://github.com/ziowm/NFLPredictor" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GenAI Simulation — red, featured -->
+      <div class="proj-chan pc-red pc-featured reveal rd1">
+        <div class="pc-art">
+          <div class="pc-art-featured">
+            <span class="pc-icon-big" style="font-size:clamp(2.2rem,4.5vw,3.5rem);">🤖</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">400</span>
+                <span class="pc-stat-lbl">students</span>
+              </div>
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">+33.6%</span>
+                <span class="pc-stat-lbl">improvement</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">OpenAI API</span>
+          <span class="pc-tag">Agent Simulation</span>
+          <span class="pc-tag">Research</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">GenAI Critical Thinking Simulation</span>
+          <div class="pc-meta">
+            <span class="pc-badge">👥 400 students · research</span>
+            <div class="pc-links">
+              <a href="https://github.com/ziowm/GenAI-Critical-Thinking-Simulation" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fantasy Draft Helper — teal -->
+      <div class="proj-chan pc-teal reveal rd2">
+        <div class="pc-art">
+          <div class="pc-art-row">
+            <span class="pc-icon-big">🏈</span>
+            <span class="pc-icon-big" style="font-size:1.3rem;">⚡</span>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">JavaScript</span>
+          <span class="pc-tag">Chrome Ext</span>
+          <span class="pc-tag">Sleeper API</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">Fantasy Draft Helper</span>
+          <div class="pc-meta">
+            <span class="pc-badge">🔌 Chrome Extension</span>
+            <div class="pc-links">
+              <a href="https://github.com/ziowm/Fantasy-Draft-Helper" target="_blank" rel="noopener" class="pc-link" onclick="event.stopPropagation()" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Consulting ── -->
+    <div id="consulting" class="section-divider reveal" style="margin-top:4px;">
+      <span class="section-label">Consulting</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="proj-grid">
+
+      <!-- Customer Retention — card style, featured -->
+      <div class="proj-chan pc-blue pc-featured reveal rd1">
+        <div class="pc-art">
+          <div class="pc-art-featured">
+            <span class="pc-icon-big">📋</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">14K+</span>
+                <span class="pc-stat-lbl">reviews analyzed</span>
+              </div>
+              <div class="pc-stat-bubble">
+                <span class="pc-stat-val">4</span>
+                <span class="pc-stat-lbl">ISP competitors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">NLP / VADER</span>
+          <span class="pc-tag">Market Research</span>
+          <span class="pc-tag">C-suite Pres.</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">Customer Retention Strategy</span>
+          <div class="pc-meta">
+            <span class="pc-badge">🏢 Presented to C-suite · Astound</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLC — purple -->
+      <div class="proj-chan pc-purple reveal rd2">
+        <div class="pc-art">
+          <div class="pc-art-row">
+            <span class="pc-icon-big">🗺️</span>
+            <span class="pc-icon-big" style="font-size:1.4rem;">⚖️</span>
+          </div>
+        </div>
+        <div class="pc-stack">
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">SQL</span>
+          <span class="pc-tag">Tableau</span>
+          <span class="pc-tag">Data Modeling</span>
+        </div>
+        <div class="pc-bar">
+          <span class="pc-name">Civic Participation Risk Index</span>
+          <div class="pc-meta">
+            <span class="pc-badge">⚖️ Client: SPLC</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="github-cta reveal">
+      <a href="https://github.com/ziowm" target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="fab fa-github"></i> View all on GitHub
+      </a>
+    </div>
+  </div>
+
+  <script src="page.js"></script>
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+<script src="../chatbot.js"></script>
+</body>
+</html>

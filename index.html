@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moiz Uddin — Wii Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --wii-bg1: #c4cad4;
+      --wii-bg2: #d8dde8;
+      --wii-bg3: #e2e6ef;
+      --wii-blue: #2e8fe4;
+      --wii-blue2: #1a6fc0;
+      --wii-red:  #dc2e2e;
+      --wii-bar:  #c8cdd8;
+      --wii-bar2: #b8bdc8;
+      --chan-shadow: 0 4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.85);
+      --chan-shadow-hover: 0 10px 30px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(170deg, var(--wii-bg1) 0%, var(--wii-bg2) 55%, var(--wii-bg3) 100%);
+      user-select: none;
+      cursor: none;
+    }
+
+    /* ── Health screen (real Wii style) ── */
+    #health-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 20px;
+    }
+
+    .health-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 10vw, 7rem);
+      letter-spacing: -0.05em;
+      background: linear-gradient(180deg, #ffffff 30%, #b0d8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      animation: healthLogoIn 1.2s cubic-bezier(0.2, 0, 0, 1) 0.5s forwards;
+    }
+
+    @keyframes healthLogoIn {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .health-tagline {
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 1.5s forwards;
+    }
+
+    .health-notice {
+      position: absolute; bottom: 36px;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+      text-align: center;
+      letter-spacing: 0.05em;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 2s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* White flash transition */
+    #startup-flash {
+      position: fixed; inset: 0; z-index: 10000;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      animation: bigFlash 0.45s ease 2.9s forwards;
+    }
+
+    @keyframes bigFlash {
+      0%   { opacity: 0; }
+      35%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* ── Main Wii Menu ── */
+    #wii-menu {
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column;
+      opacity: 0;
+      animation: menuIn 0.6s cubic-bezier(0.2,0,0.2,1) 3.35s forwards;
+      position: relative;
+    }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: scale(1.04); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Ambient light from top */
+    #wii-menu::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 100% 45% at 50% -5%, rgba(255,255,255,0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 25% at 10% 10%, rgba(255,255,255,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse 30% 20% at 90% 15%, rgba(255,255,255,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ── Channel Grid ── */
+    #channel-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative; z-index: 1;
+      padding: 0 52px;
+    }
+
+    #channel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: clamp(8px, 1.2vw, 14px);
+      width: 100%;
+      height: calc(100vh - clamp(52px, 8vh, 70px) - 18px);
+      padding: clamp(10px, 1.5vh, 20px) 0;
+    }
+
+    /* ── Base channel tile ── */
+    .channel {
+      border-radius: 16px;
+      border: 2.5px solid rgba(255,255,255,0.78);
+      box-shadow: var(--chan-shadow);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.14s ease;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+    }
+
+    /* Top gloss on every channel */
+    .channel::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 54%;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.68) 0%,
+        rgba(255,255,255,0.12) 60%,
+        transparent 100%);
+      border-radius: 14px 14px 0 0;
+      pointer-events: none; z-index: 4;
+    }
+
+    /* Hover glow ring */
+    .channel::after {
+      content: '';
+      position: absolute; inset: -3px;
+      border-radius: 18px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      pointer-events: none; z-index: 5;
+    }
+
+    .channel:hover {
+      transform: scale(1.06) translateY(-3px);
+      box-shadow: var(--chan-shadow-hover);
+      z-index: 10;
+    }
+
+    .channel:hover::after { opacity: 1; }
+    .channel:active { transform: scale(0.97); }
+
+    /* ── Disc Channel ── */
+    .ch-disc {
+      background: radial-gradient(circle at 45% 40%, #eaecf4 0%, #ccd0de 45%, #b4b8c8 100%);
+    }
+
+    .ch-disc::after { box-shadow: 0 0 0 3px rgba(200,210,230,0.6); }
+
+    .disc-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      position: relative; z-index: 3;
+    }
+
+    .disc {
+      width: clamp(50px, 7vw, 80px);
+      height: clamp(50px, 7vw, 80px);
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #d8dce8 0deg 30deg, #c0c4d4 30deg 60deg,
+        #d8dce8 60deg 90deg, #c0c4d4 90deg 120deg,
+        #d8dce8 120deg 150deg, #c0c4d4 150deg 180deg,
+        #d8dce8 180deg 210deg, #c0c4d4 210deg 240deg,
+        #d8dce8 240deg 270deg, #c0c4d4 270deg 300deg,
+        #d8dce8 300deg 330deg, #c0c4d4 330deg 360deg
+      );
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28),
+                  inset 0 2px 4px rgba(255,255,255,0.5);
+      position: relative;
+      animation: discSpin 8s linear infinite;
+    }
+
+    @keyframes discSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .disc::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(255,255,255,0.7) 0%,
+        rgba(255,255,255,0.2) 30%,
+        transparent 60%);
+    }
+
+    .disc::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 28%;
+      height: 28%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #f8f8fc, #d8dce8);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    /* ── Mii Channel ── */
+    .ch-mii {
+      background: linear-gradient(155deg, #8ec8f5 0%, #5aaef0 45%, #2e8fe4 100%);
+      border-color: rgba(255,255,255,0.9);
+    }
+
+    .ch-mii::after { box-shadow: 0 0 0 3px rgba(46,143,228,0.4); }
+
+    .mii-parade {
+      display: flex; gap: 5px; align-items: flex-end;
+      position: relative; z-index: 3;
+    }
+
+    .mii-mini {
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.65);
+      object-fit: cover;
+      object-position: top center;
+      background: rgba(255,255,255,0.2);
+      box-shadow: 0 2px 6px rgba(0,0,50,0.2);
+    }
+
+    .mii-mini:nth-child(1) {
+      width: clamp(22px, 3vw, 36px);
+      height: clamp(22px, 3vw, 36px);
+      opacity: 0.65;
+      transform: scale(0.85);
+      animation: miiFloat 3s ease-in-out 0.2s infinite;
+    }
+
+    .mii-mini:nth-child(2) {
+      width: clamp(30px, 4.5vw, 52px);
+      height: clamp(30px, 4.5vw, 52px);
+      animation: miiFloat 3s ease-in-out infinite;
+    }
+
+    .mii-mini:nth-child(3) {
+      width: clamp(22px, 3vw, 36px);
+      height: clamp(22px, 3vw, 36px);
+      opacity: 0.65;
+      transform: scale(0.85);
+      animation: miiFloat 3s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes miiFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+
+
+    /* ── Wii Shop / Contact ── */
+    .ch-contact {
+      background: linear-gradient(155deg, #4aa8f0 0%, #2e8fe4 50%, #1464b8 100%);
+      border-color: rgba(255,255,255,0.88);
+    }
+
+    .ch-contact::after { box-shadow: 0 0 0 3px rgba(46,143,228,0.4); }
+
+    .shop-content {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      position: relative; z-index: 3;
+    }
+
+    .shop-bag-icon {
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+    }
+
+    /* ── Forecast / Experience ── */
+    .ch-experience {
+      background: linear-gradient(155deg, #4ab8f0 0%, #1e78c8 50%, #0e4890 100%);
+      border-color: rgba(255,255,255,0.82);
+      position: relative;
+    }
+
+    .ch-experience::after { box-shadow: 0 0 0 3px rgba(30,120,200,0.4); }
+
+    .forecast-content {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      position: relative; z-index: 3; width: 100%; padding: 0 8px;
+    }
+
+    .forecast-title {
+      font-size: clamp(0.6rem, 1.1vw, 0.8rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.95);
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,60,0.3);
+    }
+
+    .forecast-icons {
+      display: flex; gap: 4px; align-items: center;
+    }
+
+    .forecast-icon {
+      font-size: clamp(1.1rem, 2vw, 1.7rem);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+    }
+
+    /* ── SE Projects Channel ── */
+    .ch-projects-se {
+      background: linear-gradient(155deg, #3aac44 0%, #1e8c2a 50%, #0c5c14 100%);
+      border-color: rgba(255,255,255,0.82);
+    }
+
+    .ch-projects-se::after { box-shadow: 0 0 0 3px rgba(30,140,42,0.45); }
+
+    /* ── Consulting Projects Channel ── */
+    .ch-projects-con {
+      background: linear-gradient(155deg, #b060e8 0%, #8030c0 50%, #501888 100%);
+      border-color: rgba(255,255,255,0.82);
+    }
+
+    .ch-projects-con::after { box-shadow: 0 0 0 3px rgba(128,48,192,0.45); }
+
+    /* Shared project channel content */
+    .proj-ch-content {
+      display: flex; flex-direction: column; align-items: center; gap: clamp(4px,0.7vh,8px);
+      position: relative; z-index: 3; width: 100%; padding: 0 8px;
+    }
+
+    .proj-ch-icons {
+      display: flex; gap: clamp(3px,0.5vw,7px); align-items: center;
+    }
+
+    .proj-ch-icon {
+      font-size: clamp(1rem, 1.9vw, 1.6rem);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    /* SE: orbiting code symbols */
+    .proj-ch-icon:nth-child(1) { animation: orbitA 4s ease-in-out infinite; }
+    .proj-ch-icon:nth-child(2) { animation: orbitB 4s ease-in-out 0.5s infinite; }
+    .proj-ch-icon:nth-child(3) { animation: orbitA 4s ease-in-out 1s infinite; }
+
+    @keyframes orbitA {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    @keyframes orbitB {
+      0%,100% { transform: translateY(-3px) scale(1.1); }
+      50%      { transform: translateY(3px) scale(0.92); }
+    }
+
+    .proj-ch-title {
+      font-size: clamp(0.52rem, 1vw, 0.72rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.95);
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    /* Consulting: mini chart bars */
+    .con-chart {
+      display: flex; align-items: flex-end; gap: clamp(3px,0.4vw,5px);
+      position: relative; z-index: 3;
+    }
+
+    .con-bar {
+      width: clamp(7px,1.1vw,14px);
+      border-radius: 3px 3px 0 0;
+      background: rgba(255,255,255,0.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .con-bar:nth-child(1) { height: clamp(14px,2.2vh,28px); animation: barGrow 2.5s ease-in-out infinite; }
+    .con-bar:nth-child(2) { height: clamp(22px,3.4vh,42px); animation: barGrow 2.5s ease-in-out 0.3s infinite; background: rgba(255,255,255,0.75); }
+    .con-bar:nth-child(3) { height: clamp(18px,2.8vh,34px); animation: barGrow 2.5s ease-in-out 0.6s infinite; }
+    .con-bar:nth-child(4) { height: clamp(28px,4.2vh,52px); animation: barGrow 2.5s ease-in-out 0.9s infinite; background: rgba(255,255,255,0.85); }
+    .con-bar:nth-child(5) { height: clamp(12px,1.8vh,22px); animation: barGrow 2.5s ease-in-out 1.2s infinite; }
+
+    @keyframes barGrow {
+      0%,100% { transform: scaleY(1); }
+      50%      { transform: scaleY(1.18); }
+    }
+
+    /* ── Skills Channel ── */
+    .ch-skills {
+      background: linear-gradient(150deg, #f07820 0%, #d85010 50%, #a02800 100%);
+      border-color: rgba(255,255,255,0.82);
+    }
+
+    .ch-skills::after { box-shadow: 0 0 0 3px rgba(216,80,16,0.45); }
+
+    .skills-float {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3px,0.5vw,6px);
+      position: relative; z-index: 3;
+      width: clamp(64px, 9vw, 100px);
+    }
+
+    .skill-icon-tile {
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(0.75rem, 1.3vw, 1.1rem);
+      width: 100%;
+      aspect-ratio: 1;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .skill-icon-tile:nth-child(1) { animation: tileFloat 3s ease-in-out infinite; }
+    .skill-icon-tile:nth-child(2) { animation: tileFloat 3s ease-in-out 0.5s infinite; }
+    .skill-icon-tile:nth-child(3) { animation: tileFloat 3s ease-in-out 1s infinite; }
+    .skill-icon-tile:nth-child(4) { animation: tileFloat 3s ease-in-out 1.5s infinite; }
+
+    @keyframes tileFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    /* ── Research Channel ── */
+    .ch-research {
+      background: linear-gradient(155deg, #f0b830 0%, #d08010 50%, #905000 100%);
+      border-color: rgba(255,255,255,0.85);
+    }
+
+    .ch-research::after { box-shadow: 0 0 0 3px rgba(208,128,16,0.45); }
+
+    .research-content {
+      display: flex; flex-direction: column; align-items: center; gap: clamp(4px,0.7vh,8px);
+      position: relative; z-index: 3; width: 100%; padding: 0 8px;
+    }
+
+    .research-icons {
+      display: flex; gap: clamp(3px,0.5vw,7px); align-items: center;
+    }
+
+    .research-icon {
+      font-size: clamp(1rem, 1.9vw, 1.6rem);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      animation: orbitA 4s ease-in-out infinite;
+    }
+
+    .research-icon:nth-child(2) { animation-delay: 0.6s; }
+    .research-icon:nth-child(3) { animation-delay: 1.2s; }
+
+    .research-title {
+      font-size: clamp(0.52rem, 1vw, 0.72rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.95);
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    /* ── Homebrew Channel ── */
+    .ch-homebrew {
+      background: linear-gradient(155deg, #5ab8e8 0%, #2890c8 45%, #0c5888 100%);
+      border-color: rgba(255,255,255,0.82);
+      cursor: default;
+    }
+
+    .ch-homebrew::after { box-shadow: 0 0 0 3px rgba(40,144,200,0.4); }
+
+    /* ── Wii System Update ── */
+    .ch-update {
+      background: linear-gradient(155deg, #e8ecf4 0%, #c8cede 50%, #a8b0c4 100%);
+      border-color: rgba(255,255,255,0.88);
+      cursor: default;
+    }
+
+    .ch-update::after { box-shadow: 0 0 0 3px rgba(160,170,200,0.5); }
+
+    .update-content {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      position: relative; z-index: 3; padding: 0 10px;
+    }
+
+    .update-console {
+      width: clamp(36px, 5.5vw, 56px);
+      height: clamp(22px, 3.2vh, 34px);
+      background: linear-gradient(180deg, #e8eaf0, #c8ccd8);
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.7);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.5);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .update-console::after {
+      content: '';
+      width: 40%; height: 35%;
+      background: linear-gradient(135deg, #fff, #d8dce8);
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    /* Spinning update ring */
+    .update-ring {
+      position: absolute;
+      top: -5px; right: -5px;
+      width: clamp(14px, 2vw, 18px);
+      height: clamp(14px, 2vw, 18px);
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--wii-blue);
+      border-right-color: rgba(46,143,228,0.4);
+      animation: spinRing 1.2s linear infinite;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .update-label {
+      font-size: clamp(0.48rem, 0.85vw, 0.65rem);
+      font-weight: 900;
+      color: rgba(50,58,80,0.85);
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Empty channels ── */
+    .ch-empty {
+      background: rgba(178,184,200,0.42);
+      border-color: rgba(255,255,255,0.55);
+      cursor: default;
+    }
+
+    .ch-empty:hover { transform: none; box-shadow: var(--chan-shadow); z-index: auto; }
+    .ch-empty::after { display: none; }
+
+    .ch-homebrew { cursor: default; }
+    .ch-homebrew:hover { transform: none; box-shadow: var(--chan-shadow); z-index: auto; }
+
+    .ch-update { cursor: default; }
+    .ch-update:hover { transform: none; box-shadow: var(--chan-shadow); z-index: auto; }
+
+    .empty-wii {
+      font-size: clamp(0.5rem, 1vw, 0.72rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: rgba(80,88,110,0.38);
+      position: relative; z-index: 3;
+    }
+
+    /* ── Channel label ── */
+    .ch-label {
+      font-weight: 800;
+      font-size: clamp(0.5rem, 0.95vw, 0.75rem);
+      text-align: center;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      padding: 0 8px;
+      position: relative; z-index: 3;
+      color: rgba(55,62,80,0.92);
+    }
+
+    .ch-label-white {
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 1px 3px rgba(0,0,60,0.3);
+    }
+
+    /* ── Navigation arrows ── */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(28px, 3.5vw, 40px);
+      height: clamp(52px, 8vh, 70px);
+      background: linear-gradient(180deg,
+        rgba(208,214,226,0.92) 0%,
+        rgba(188,194,208,0.92) 100%);
+      border: 2px solid rgba(255,255,255,0.72);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      color: rgba(60,70,90,0.65);
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15),
+                  inset 0 1px 0 rgba(255,255,255,0.75);
+      transition: all 0.15s;
+    }
+
+    .nav-arrow:hover {
+      background: linear-gradient(180deg, rgba(228,234,246,0.96), rgba(208,214,228,0.96));
+      color: var(--wii-blue);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .nav-arrow.left  { left: 12px; }
+    .nav-arrow.right { right: 12px; }
+
+    /* ── Bottom bar ── */
+    #bottom-bar {
+      height: clamp(52px, 8vh, 70px);
+      background: linear-gradient(180deg,
+        var(--wii-bar) 0%,
+        var(--wii-bar2) 100%);
+      border-top: 2.5px solid rgba(255,255,255,0.7);
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(12px, 2.5vw, 28px);
+      position: relative; z-index: 10;
+    }
+
+    /* The Wii wave bump at top of bottom bar */
+    #bottom-bar::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: 50%;
+      transform: translateX(-50%);
+      width: 240px; height: 22px;
+      background: linear-gradient(180deg, var(--wii-bar), var(--wii-bar));
+      clip-path: ellipse(120px 22px at 50% 100%);
+      border-top: 2.5px solid rgba(255,255,255,0.7);
+      border-left: 2.5px solid rgba(255,255,255,0.55);
+      border-right: 2.5px solid rgba(255,255,255,0.55);
+    }
+
+    .bar-section {
+      display: flex; align-items: center;
+      gap: clamp(6px, 1.2vw, 16px);
+    }
+
+    /* Big Wii orb button */
+    .wii-home-btn {
+      width: clamp(38px, 5.5vw, 54px);
+      height: clamp(38px, 5.5vw, 54px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%,
+        rgba(255,255,255,0.95) 0%,
+        #d8dcec 35%,
+        #b0b4c4 70%,
+        #989db0 100%);
+      border: 2.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22),
+                  inset 0 2px 0 rgba(255,255,255,0.6);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .wii-home-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28),
+                  inset 0 2px 0 rgba(255,255,255,0.7);
+    }
+
+    .wii-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(0.5rem, 0.9vw, 0.72rem);
+      letter-spacing: -0.04em;
+      color: rgba(45,50,68,0.85);
+      line-height: 1;
+    }
+
+    /* Small icon buttons */
+    .bar-icon-btn {
+      width: clamp(30px, 4vw, 42px);
+      height: clamp(30px, 4vw, 42px);
+      border-radius: 9px;
+      background: linear-gradient(180deg,
+        rgba(224,228,240,0.92),
+        rgba(200,206,220,0.92));
+      border: 1.5px solid rgba(255,255,255,0.72);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14),
+                  inset 0 1px 0 rgba(255,255,255,0.65);
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(0.7rem, 1.2vw, 1rem);
+      color: rgba(55,65,88,0.72);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .bar-icon-btn:hover {
+      transform: scale(1.12);
+      color: var(--wii-blue);
+    }
+
+    /* Clock */
+    #clock-display {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      text-align: center; line-height: 1.15;
+    }
+
+    #clock-time {
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+      color: rgba(48,54,72,0.88);
+      letter-spacing: -0.03em;
+      display: block;
+    }
+
+    #clock-date {
+      font-weight: 700;
+      font-size: clamp(0.5rem, 1vw, 0.7rem);
+      color: rgba(75,84,108,0.65);
+      letter-spacing: 0.05em;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    /* Message button (envelope) */
+    .msg-btn {
+      width: clamp(38px, 5.5vw, 54px);
+      height: clamp(38px, 5.5vw, 54px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%,
+        rgba(255,255,255,0.95) 0%,
+        #d8dcec 35%,
+        #b0b4c4 70%,
+        #989db0 100%);
+      border: 2.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22),
+                  inset 0 2px 0 rgba(255,255,255,0.6);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+      color: rgba(55,62,85,0.8);
+    }
+
+    .msg-btn:hover {
+      transform: scale(1.1);
+      color: var(--wii-blue);
+    }
+
+    /* ── Mii character ── */
+    #mii-character {
+      position: absolute;
+      bottom: clamp(52px, 8vh, 70px);
+      left: clamp(14px, 2.5vw, 30px);
+      width: clamp(72px, 10.5vw, 130px);
+      z-index: 20;
+      pointer-events: all;
+      cursor: pointer;
+      animation:
+        miiEntrance 0.9s cubic-bezier(0.34,1.3,0.64,1) 3.5s both,
+        miiIdle 3.5s ease-in-out 4.5s infinite;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+    }
+
+    @keyframes miiIdle {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+      25%  { transform: rotate(0.5deg) translateY(-3px); }
+      50%  { transform: rotate(1.5deg) translateY(-5px); }
+      75%  { transform: rotate(-0.8deg) translateY(-2px); }
+    }
+
+    @keyframes miiEntrance {
+      from { opacity: 0; transform: translateY(80px) scale(0.75); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #mii-character.mii-wave {
+      animation: miiWave 0.65s ease-in-out !important;
+    }
+
+    @keyframes miiWave {
+      0%   { transform: rotate(-1deg) translateY(0); }
+      20%  { transform: rotate(-18deg) translateY(-10px); }
+      45%  { transform: rotate(12deg)  translateY(-15px); }
+      65%  { transform: rotate(-10deg) translateY(-8px); }
+      80%  { transform: rotate(5deg)   translateY(-4px); }
+      100% { transform: rotate(-1deg)  translateY(0); }
+    }
+
+    /* Speech bubble on Mii click */
+    #mii-bubble {
+      position: absolute;
+      bottom: calc(clamp(52px, 8vh, 70px) + clamp(72px, 10.5vw, 130px) + 6px);
+      left: clamp(14px, 2.5vw, 30px);
+      background: rgba(255,255,255,0.96);
+      border: 2px solid rgba(200,210,230,0.8);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: clamp(0.6rem, 1vw, 0.78rem);
+      font-weight: 800;
+      color: #3a4058;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.92);
+      transition: all 0.22s cubic-bezier(0.34,1.3,0.64,1);
+      white-space: nowrap;
+      z-index: 25;
+    }
+
+    #mii-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; left: 20px;
+      border: 6px solid transparent;
+      border-top-color: rgba(200,210,230,0.8);
+    }
+
+    #mii-bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ── Channel transition overlay ── */
+    #channel-overlay {
+      position: fixed; inset: 0;
+      background: white;
+      z-index: 8000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
+    #channel-overlay.flash { opacity: 1; pointer-events: all; }
+
+    /* ── Wii pointer cursor ── */
+    #wii-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9500;
+      transform: translate(-14px, -14px);
+      display: none;
+    }
+
+    .cursor-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(255,255,255,0.95),
+        rgba(46,143,228,0.85));
+      box-shadow: 0 0 10px rgba(46,143,228,0.65),
+                  0 0 22px rgba(46,143,228,0.3);
+    }
+
+    .cursor-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(46,143,228,0.35);
+    }
+
+    /* ── Channel pop animation ── */
+    .channel.pop {
+      animation: chanPop 0.18s ease;
+    }
+
+    @keyframes chanPop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.09) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* ── Channel entrance stagger ── */
+    .channel { opacity: 0; animation: chanIn 0.4s cubic-bezier(0.34,1.3,0.64,1) both; }
+    .channel:nth-child(1)  { animation-delay: 3.45s; }
+    .channel:nth-child(2)  { animation-delay: 3.52s; }
+    .channel:nth-child(3)  { animation-delay: 3.59s; }
+    .channel:nth-child(4)  { animation-delay: 3.66s; }
+    .channel:nth-child(5)  { animation-delay: 3.73s; }
+    .channel:nth-child(6)  { animation-delay: 3.80s; }
+    .channel:nth-child(7)  { animation-delay: 3.87s; }
+    .channel:nth-child(8)  { animation-delay: 3.94s; }
+    .channel:nth-child(9)  { animation-delay: 4.01s; }
+    .channel:nth-child(10) { animation-delay: 4.08s; }
+    .channel:nth-child(11) { animation-delay: 4.15s; }
+    .channel:nth-child(12) { animation-delay: 4.22s; }
+
+    @keyframes chanIn {
+      from { opacity: 0; transform: scale(0.82) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ── Konami stars ── */
+    .star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9000;
+      font-size: 1.2rem;
+      animation: starFall 2s ease-in forwards;
+    }
+
+    @keyframes starFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      #channel-area { padding: 0 36px; }
+      .nav-arrow { width: 24px; }
+      .nav-arrow.left  { left: 6px; }
+      .nav-arrow.right { right: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Health/startup screen -->
+<div id="health-screen">
+  <div class="health-logo">Wii</div>
+  <div class="health-tagline">Moiz Uddin · Portfolio</div>
+  <div class="health-notice">
+    Please read the Wii Operations Manual completely<br>
+    before using your Wii console. Thank you.
+  </div>
+</div>
+<div id="startup-flash"></div>
+
+<!-- Custom Wii cursor -->
+<div id="wii-cursor">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- Channel transition overlay -->
+<div id="channel-overlay"></div>
+
+<!-- Main Wii Menu -->
+<div id="wii-menu">
+
+  <!-- Left nav arrow -->
+  <div class="nav-arrow left" onclick="playHoverSound()">&#8249;</div>
+
+  <!-- Channel area -->
+  <div id="channel-area">
+    <div id="channel-grid">
+
+      <!-- ROW 1 -->
+
+      <!-- 1: Disc Channel -->
+      <div class="channel ch-disc" onclick="navigateTo(null, this)" title="Disc Channel">
+        <div class="disc-wrap">
+          <div class="disc"></div>
+          <span class="ch-label">Disc Channel</span>
+        </div>
+      </div>
+
+      <!-- 2: About Mii -->
+      <div class="channel ch-mii" onclick="navigateTo('pages/about.html', this)" title="About Mii">
+        <div class="mii-parade">
+          <img src="character.png" class="mii-mini" alt="">
+          <img src="character.png" class="mii-mini" alt="Moiz's Mii">
+          <img src="character.png" class="mii-mini" alt="">
+        </div>
+        <span class="ch-label ch-label-white">About Mii</span>
+      </div>
+
+      <!-- 3: Contact (moved left into empty slot) -->
+      <div class="channel ch-contact" onclick="navigateTo('pages/contact.html', this)" title="Contact">
+        <div class="shop-content">
+          <div class="shop-bag-icon">✉️</div>
+          <span class="ch-label ch-label-white">Contact</span>
+        </div>
+      </div>
+
+      <!-- 4: Experience (top-right) -->
+      <div class="channel ch-experience" onclick="navigateTo('pages/experience.html', this)" title="Experience">
+        <div class="forecast-content">
+          <div class="forecast-icons">
+            <span class="forecast-icon">💼</span>
+            <span class="forecast-icon">🏢</span>
+          </div>
+          <span class="forecast-title">Experience<br>Channel</span>
+        </div>
+      </div>
+
+      <!-- ROW 2 -->
+
+      <!-- 5: Research (middle-left) -->
+      <div class="channel ch-research" onclick="navigateTo('pages/research.html', this)" title="Research">
+        <div class="research-content">
+          <div class="research-icons">
+            <span class="research-icon">🔬</span>
+            <span class="research-icon">📊</span>
+            <span class="research-icon">🧪</span>
+          </div>
+          <span class="research-title">Research<br>Channel</span>
+        </div>
+      </div>
+
+      <!-- 6: SE Projects -->
+      <div class="channel ch-projects-se" onclick="navigateTo('pages/projects.html', this)" title="Software Engineering Projects">
+        <div class="proj-ch-content">
+          <div class="proj-ch-icons">
+            <span class="proj-ch-icon">💻</span>
+            <span class="proj-ch-icon">⚙️</span>
+            <span class="proj-ch-icon">🚀</span>
+          </div>
+          <span class="proj-ch-title">Software<br>Engineering<br>Projects</span>
+        </div>
+      </div>
+
+      <!-- 7: Consulting Projects -->
+      <div class="channel ch-projects-con" onclick="navigateTo('pages/projects.html#consulting', this)" title="Consulting Projects">
+        <div class="proj-ch-content">
+          <div class="con-chart">
+            <div class="con-bar"></div>
+            <div class="con-bar"></div>
+            <div class="con-bar"></div>
+            <div class="con-bar"></div>
+            <div class="con-bar"></div>
+          </div>
+          <span class="proj-ch-title">Consulting<br>Projects</span>
+        </div>
+      </div>
+
+      <!-- 8: Skills -->
+      <div class="channel ch-skills" onclick="navigateTo('pages/skills.html', this)" title="Skills">
+        <div class="skills-float">
+          <div class="skill-icon-tile">🐍</div>
+          <div class="skill-icon-tile">☁️</div>
+          <div class="skill-icon-tile">🤖</div>
+          <div class="skill-icon-tile">⚡</div>
+        </div>
+        <span class="ch-label ch-label-white" style="margin-top:5px;">Skills<br>Channel</span>
+      </div>
+
+      <!-- ROW 3 -->
+      <!-- Homebrew Channel -->
+      <div class="channel ch-homebrew" title="The Homebrew Channel">
+        <img src="Homebrew.webp" alt="The Homebrew Channel"
+             style="width:100%;height:100%;object-fit:cover;border-radius:13px;display:block;position:relative;z-index:3;">
+      </div>
+
+      <!-- Wii System Update -->
+      <div class="channel ch-update" title="Wii System Update">
+        <div class="update-content">
+          <div class="update-console">
+            <div class="update-ring"></div>
+          </div>
+          <div class="update-label">Wii System<br>Update</div>
+        </div>
+      </div>
+      <div class="channel ch-empty"><span class="empty-wii">Wii</span></div>
+      <div class="channel ch-empty"><span class="empty-wii">Wii</span></div>
+
+    </div>
+  </div>
+
+  <!-- Right nav arrow -->
+  <div class="nav-arrow right" onclick="playHoverSound()">&#8250;</div>
+
+  <!-- Mii character at bottom-left -->
+  <img id="mii-character" src="character.png" alt="Moiz's Mii">
+
+  <!-- Speech bubble -->
+  <div id="mii-bubble">Hi there! Welcome 👋</div>
+
+  <!-- Bottom bar -->
+  <div id="bottom-bar">
+    <div class="bar-section">
+      <div class="wii-home-btn">
+        <span class="wii-text">Wii</span>
+      </div>
+      <div class="bar-icon-btn" title="SD Card">💾</div>
+    </div>
+
+    <div id="clock-display">
+      <span id="clock-time">12:00 AM</span>
+      <span id="clock-date">Mon 1/1</span>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-icon-btn" title="Settings" onclick="navigateTo('pages/about.html', this)">⚙️</div>
+      <div class="msg-btn" onclick="navigateTo('pages/contact.html', this)" title="Message Board">✉</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Audio Engine ────────────────────────────────────────────────
+let audioCtx = null;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playNote(freq, start, dur, type = 'sine', vol = 0.15, ctx = null) {
+  const c = ctx || getCtx();
+  const osc  = c.createOscillator();
+  const gain = c.createGain();
+  const now  = c.currentTime;
+  osc.connect(gain); gain.connect(c.destination);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now + start);
+  gain.gain.setValueAtTime(0, now + start);
+  gain.gain.linearRampToValueAtTime(vol, now + start + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+  osc.start(now + start);
+  osc.stop(now + start + dur + 0.05);
+}
+
+function playStartupChime() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    // Wii startup-inspired ascending chime
+    playNote(523,  0.0,  0.45, 'sine', 0.14, c); // C5
+    playNote(659,  0.2,  0.45, 'sine', 0.14, c); // E5
+    playNote(784,  0.4,  0.45, 'sine', 0.13, c); // G5
+    playNote(1047, 0.6,  0.70, 'sine', 0.12, c); // C6
+    // Soft chord pad
+    playNote(262,  0.0,  1.6,  'sine', 0.07, c); // C4
+    playNote(330,  0.0,  1.6,  'sine', 0.05, c); // E4
+    playNote(392,  0.0,  1.6,  'sine', 0.04, c); // G4
+  } catch(e) {}
+}
+
+function playChannelClick() {
+  try {
+    const c = getCtx();
+    const now = c.currentTime;
+    const osc  = c.createOscillator();
+    const gain = c.createGain();
+    osc.connect(gain); gain.connect(c.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880,  now);
+    osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    osc.start(now); osc.stop(now + 0.22);
+  } catch(e) {}
+}
+
+function playHoverSound() {
+  try {
+    const c = getCtx();
+    const now = c.currentTime;
+    const osc  = c.createOscillator();
+    const gain = c.createGain();
+    osc.connect(gain); gain.connect(c.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, now);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.start(now); osc.stop(now + 0.15);
+  } catch(e) {}
+}
+
+// ── Startup sequence ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const alreadyBooted = sessionStorage.getItem('wii-booted');
+
+  if (alreadyBooted) {
+    // Skip intro — just show the menu immediately
+    const hs = document.getElementById('health-screen');
+    const sf = document.getElementById('startup-flash');
+    const menu = document.getElementById('wii-menu');
+    if (hs) hs.style.display = 'none';
+    if (sf) sf.style.display = 'none';
+    if (menu) {
+      menu.style.animation = 'none';
+      menu.style.opacity = '1';
+      menu.style.transform = 'none';
+    }
+    // Skip channel entrance stagger too
+    document.querySelectorAll('.channel').forEach(ch => {
+      ch.style.animation = 'none';
+      ch.style.opacity = '1';
+      ch.style.transform = 'none';
+    });
+  } else {
+    // First visit — run full intro, then mark as booted
+    sessionStorage.setItem('wii-booted', '1');
+    setTimeout(() => {
+      const hs = document.getElementById('health-screen');
+      if (hs) hs.style.display = 'none';
+    }, 3350);
+
+    // Play startup chime on first interaction
+    let chimePlayed = false;
+    document.addEventListener('click', function onFirstClick() {
+      if (!chimePlayed) { playStartupChime(); chimePlayed = true; }
+      document.removeEventListener('click', onFirstClick);
+    }, { once: true });
+
+    document.addEventListener('pointermove', function onFirstMove() {
+      if (!chimePlayed) { playStartupChime(); chimePlayed = true; }
+      document.removeEventListener('pointermove', onFirstMove);
+    }, { once: true });
+  }
+});
+
+// ── Clock ──────────────────────────────────────────────────────
+function updateClock() {
+  const now  = new Date();
+  let h = now.getHours(), m = now.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('clock-time').textContent =
+    `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  document.getElementById('clock-date').textContent =
+    `${days[now.getDay()]} ${now.getMonth()+1}/${now.getDate()}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ── Navigation ─────────────────────────────────────────────────
+function navigateTo(url, el) {
+  if (!url) return;
+  playChannelClick();
+  if (el) {
+    el.classList.add('pop');
+    setTimeout(() => el.classList.remove('pop'), 200);
+  }
+  const overlay = document.getElementById('channel-overlay');
+  overlay.classList.add('flash');
+  setTimeout(() => window.location.href = url, 260);
+}
+
+// ── Mii wave + speech bubble ───────────────────────────────────
+const bubbleMsgs = [
+  'Hi there! 👋',
+  'Pick a channel!',
+  'Check my projects!',
+  'Let\'s connect 📩',
+  'UMD Dean\'s List 🎓',
+  '71% ML accuracy!',
+  'Built for Wii ❤️',
+  'Try the Konami code...',
+];
+
+let bubbleTimer = null;
+
+function miiWave() {
+  playChannelClick();
+  const mii = document.getElementById('mii-character');
+  const bubble = document.getElementById('mii-bubble');
+
+  mii.classList.remove('mii-wave');
+  void mii.offsetWidth;
+  mii.classList.add('mii-wave');
+  mii.addEventListener('animationend', () => {
+    mii.classList.remove('mii-wave');
+    // Resume idle
+    mii.style.animation = 'miiIdle 3.5s ease-in-out infinite';
+  }, { once: true });
+
+  // Show random bubble message
+  bubble.textContent = bubbleMsgs[Math.floor(Math.random() * bubbleMsgs.length)];
+  bubble.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 2800);
+}
+
+document.getElementById('mii-character').addEventListener('click', miiWave);
+
+// ── Hover sounds on channels ───────────────────────────────────
+document.querySelectorAll('.channel:not(.ch-empty):not(.ch-homebrew):not(.ch-update)').forEach(ch => {
+  ch.addEventListener('mouseenter', playHoverSound);
+});
+
+// ── Custom Wii cursor ──────────────────────────────────────────
+const wiiCursor = document.getElementById('wii-cursor');
+let cursorOn = false;
+
+document.addEventListener('mousemove', e => {
+  wiiCursor.style.left = e.clientX + 'px';
+  wiiCursor.style.top  = e.clientY + 'px';
+  if (!cursorOn) { wiiCursor.style.display = 'block'; cursorOn = true; }
+});
+
+document.addEventListener('mouseleave', () => {
+  wiiCursor.style.display = 'none';
+  cursorOn = false;
+});
+
+// ── Konami code easter egg ─────────────────────────────────────
+let kbuf = [];
+const kseq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown',
+               'ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+
+document.addEventListener('keydown', e => {
+  kbuf.push(e.key);
+  kbuf = kbuf.slice(-10);
+  if (kbuf.join(',') === kseq.join(',')) {
+    konamiParty();
+  }
+});
+
+function konamiParty() {
+  playStartupChime();
+
+  // Flash all channels rainbow
+  document.querySelectorAll('.channel').forEach((ch, i) => {
+    setTimeout(() => {
+      ch.style.transition = 'filter 0.2s';
+      ch.style.filter = `hue-rotate(${(i * 45) % 360}deg) brightness(1.1)`;
+      setTimeout(() => {
+        ch.style.filter = '';
+        ch.style.transition = '';
+      }, 1800);
+    }, i * 60);
+  });
+
+  // Rain stars from the top
+  const colors = ['#2e8fe4','#dc2e2e','#2a8c30','#f5c200','#8040c0','#e08010'];
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const star = document.createElement('div');
+      star.className = 'star-particle';
+      star.textContent = '★';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = '-30px';
+      star.style.color = colors[Math.floor(Math.random() * colors.length)];
+      star.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      star.style.animationDuration = (1.2 + Math.random() * 1) + 's';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 2500);
+    }, i * 60);
+  }
+
+  // Mii does a big wave
+  setTimeout(() => miiWave(), 400);
+}
+</script>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

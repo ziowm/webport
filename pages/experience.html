@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience - Moiz Uddin</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .exp-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .exp-card { padding: 28px 26px; position: relative; }
+
+    /* Colour stripe per role */
+    .exp-card.role-ta      { border-top: 4px solid #2a8c30; }
+    .exp-card.role-astound { border-top: 4px solid var(--blue); }
+    .exp-card.role-pelerei { border-top: 4px solid #8040c0; }
+
+    /* ── Card header ── */
+    .exp-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-weight: 900; font-size: 1.35rem;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+
+    .exp-type {
+      font-weight: 800; font-size: 0.63rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 12px;
+      border-radius: var(--r-pill); border: 1.5px solid;
+      white-space: nowrap;
+    }
+
+    .type-teach   { color: #2a8c30; background: rgba(42,140,48,0.1);   border-color: rgba(42,140,48,0.25); }
+    .type-intern  { color: var(--blue); background: var(--blue-dim);   border-color: rgba(46,143,228,0.3); }
+    .type-research{ color: #8040c0; background: rgba(128,64,192,0.1);  border-color: rgba(128,64,192,0.25); }
+
+    /* ── Company + period row ── */
+    .exp-company-row {
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
+
+    .exp-company {
+      font-weight: 800; font-size: 0.95rem; color: var(--blue);
+    }
+
+    .exp-period {
+      font-weight: 700; font-size: 0.72rem; color: var(--text-dim);
+      background: rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 100px; padding: 2px 10px;
+    }
+
+    /* ── Bullets ── */
+    .exp-bullets {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 10px; margin-bottom: 20px;
+    }
+
+    .exp-bullets li {
+      display: flex; gap: 10px;
+      font-size: 0.9rem; line-height: 1.65;
+      color: var(--text-muted); font-weight: 600;
+    }
+
+    .exp-bullets li::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .live-link {
+      color: var(--blue); font-weight: 800;
+      text-decoration: none;
+    }
+
+    .live-link:hover { text-decoration: underline; }
+
+    /* ── Tags ── */
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* ── Impact summary bar ── */
+    .impact-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(240,244,252,0.65));
+      border: 1.5px solid rgba(255,255,255,0.85);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08), var(--inset);
+      margin-bottom: 18px;
+    }
+
+    .impact-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-weight: 800; font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: var(--blue); background: var(--blue-dim);
+      border: 1.5px solid rgba(46,143,228,0.25);
+      border-radius: var(--r-pill); padding: 4px 12px;
+    }
+
+    .impact-chip.green {
+      color: var(--green); background: rgba(42,140,48,0.08);
+      border-color: rgba(42,140,48,0.22);
+    }
+
+    .impact-chip.purple {
+      color: #8040c0; background: rgba(128,64,192,0.08);
+      border-color: rgba(128,64,192,0.22);
+    }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <a href="../index.html" class="back-btn"><i class="fas fa-chevron-left"></i> Wii Menu</a>
+    <span class="topbar-title">Experience</span>
+    <span class="topbar-badge badge-blue">Experience Channel</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <span class="pg-num">02</span>
+      <h1 class="pg-title">Experience</h1>
+      <div class="pg-line"></div>
+    </div>
+
+    <div class="exp-list">
+
+      <!-- UMD TA -->
+      <div class="wii-card exp-card role-ta reveal rd1">
+        <div class="exp-header">
+          <div class="exp-role">Teaching Assistant</div>
+          <span class="exp-type type-teach">Teaching</span>
+        </div>
+        <div class="exp-company-row">
+          <span class="exp-company">University of Maryland</span>
+          <span class="exp-period">Jan 2026 - May 2026</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>TA for INST377: Dynamic Web Applications - supported 75 students across REST APIs, database integration, data visualization, and full-stack development.</li>
+          <li>Led weekly lab sessions and created supplemental guides that improved student comprehension of complex backend and API concepts.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">REST APIs</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Full-Stack</span>
+          <span class="tag">Data Visualization</span>
+        </div>
+      </div>
+
+      <!-- Astound -->
+      <div class="wii-card exp-card role-astound reveal rd2">
+        <div class="exp-header">
+          <div class="exp-role">Software Engineering Intern</div>
+          <span class="exp-type type-intern">Internship</span>
+        </div>
+        <div class="exp-company-row">
+          <span class="exp-company">Astound Broadband - Princeton, NJ</span>
+          <span class="exp-period">May 2025 - Aug 2025</span>
+        </div>
+        <div class="impact-bar">
+          <span class="impact-chip">~$11K / quarter saved</span>
+          <span class="impact-chip">50+ active users</span>
+          <span class="impact-chip">75% manual work reduced</span>
+          <span class="impact-chip">10+ hrs/month saved</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built a real-time Google Reviews analytics platform - saving the Director of Marketing 10+ hours/month and enabling ~$11K in quarterly cost savings across 50+ active users. Tracked 50+ retail locations across 7 regions with competitor benchmarking vs. Xfinity, Spectrum, Verizon, and AT&T via Yext Reviews API and Google Maps Places API. <a href="https://astoundgoogle.netlify.app" target="_blank" rel="noopener" class="live-link">↗ Live</a></li>
+          <li>Scraped and NLP-analyzed 14K+ customer reviews across 4 competitors using Python and VADER sentiment analysis. Presented go-to-market strategy to VP of Marketing and C-suite.</li>
+          <li>Engineered a dual-source real-time sentiment platform combining Reddit (PRAW, 266 posts) with a Google Reviews pipeline (3,270 reviews, 43 locations); custom VADER lexicon with 57 ISP-specific terms - surfacing a −0.15 Reddit vs. +0.81 Google sentiment gap.</li>
+          <li>Built a Python/BeautifulSoup4 QA automation tool that crawled 500+ web pages, flagged 60+ inconsistencies, and reduced manual review time by 75%.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NLP / VADER</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Chart.js</span>
+          <span class="tag">Yext API</span>
+          <span class="tag">PRAW</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">BeautifulSoup4</span>
+          <span class="tag">Netlify</span>
+        </div>
+      </div>
+
+      <!-- Pelerei -->
+      <div class="wii-card exp-card role-pelerei reveal rd3">
+        <div class="exp-header">
+          <div class="exp-role">AI Research Intern</div>
+          <span class="exp-type type-research">Research</span>
+        </div>
+        <div class="exp-company-row">
+          <span class="exp-company">Pelerei LLC - Jefferson, MD</span>
+          <span class="exp-period">Aug 2023 - May 2025</span>
+        </div>
+        <div class="impact-bar">
+          <span class="impact-chip purple">41K+ chatbot users</span>
+          <span class="impact-chip purple">95% satisfaction</span>
+          <span class="impact-chip purple">348% YoY traffic</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Deployed a GPT-4o chatbot with custom fine-tuning on NLP-processed transcripts, serving 41K+ visitors, handling 2K+ contextual queries at 95% user satisfaction. <a href="https://madelynblair.com" target="_blank" rel="noopener" class="live-link">↗ Live</a></li>
+          <li>Built a Python agent simulation modeling GenAI's impact across 400 students and 4 learning scenarios - demonstrated 33.6% critical thinking improvement for high-confidence users.</li>
+          <li>Executed a data-driven SEO strategy achieving 348% YoY organic traffic growth and a 22% improvement in conversion rate, tracked via GA4 and Search Console.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Python</span>
+          <span class="tag">GPT-4o</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Agent Simulation</span>
+          <span class="tag">SEO / GA4</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="page.js"></script>
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+<script src="../chatbot.js"></script>
+</body>
+</html>

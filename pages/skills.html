@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills — Moiz Uddin</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Quick stats row ── */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 24px;
+    }
+
+    @media(max-width:640px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+
+    .stat-pill {
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(240,244,252,0.75));
+      border: 1.5px solid rgba(255,255,255,0.85);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1), var(--inset);
+      padding: 16px 12px; text-align: center;
+      transition: transform 0.18s cubic-bezier(0.34,1.3,0.64,1);
+    }
+
+    .stat-pill:hover { transform: translateY(-3px) scale(1.03); }
+
+    .sp-val {
+      font-weight: 900; font-size: 1.7rem;
+      color: var(--blue); line-height: 1;
+      display: block; margin-bottom: 4px;
+    }
+
+    .sp-lbl {
+      font-weight: 700; font-size: 0.6rem;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-dim); display: block;
+    }
+
+    /* ── Tier cards ── */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media(max-width:640px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+      .tiers-grid .wii-card[style*="span 2"] { grid-column: span 1; }
+    }
+
+    .tier-card { padding: 22px 20px; }
+
+    .tier-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .tier-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    .tier-label {
+      font-weight: 900; font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    .tier-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .tp {
+      font-weight: 800; font-size: 0.7rem;
+      border-radius: var(--r-pill); padding: 5px 12px;
+      border: 1.5px solid; letter-spacing: 0.02em;
+      transition: all 0.15s;
+    }
+
+    .tp-p {
+      color: var(--blue); background: var(--blue-dim);
+      border-color: rgba(46,143,228,0.3);
+    }
+
+    .tp-p:hover { background: rgba(46,143,228,0.18); }
+
+    .tp-f {
+      color: #2a8c30; background: rgba(42,140,48,0.08);
+      border-color: rgba(42,140,48,0.25);
+    }
+
+    .tp-f:hover { background: rgba(42,140,48,0.15); }
+
+    .tp-e {
+      color: var(--text-muted); background: rgba(0,0,0,0.04);
+      border-color: var(--grey);
+    }
+
+    .tp-e:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── Specializations ── */
+    .spec-card { padding: 22px 20px; }
+
+    .spec-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .spec-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .spec-dot {
+      width: 8px; height: 8px;
+      background: linear-gradient(135deg, #5aaef7, var(--blue));
+      border-radius: 50%; flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(46,143,228,0.15);
+    }
+
+    .section-label-sm {
+      font-weight: 900; font-size: 0.65rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .section-label-sm::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--blue); border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <a href="../index.html" class="back-btn"><i class="fas fa-chevron-left"></i> Wii Menu</a>
+    <span class="topbar-title">Skills Channel</span>
+    <span class="topbar-badge badge-red">Skills</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <span class="pg-num">04</span>
+      <h1 class="pg-title">Skills</h1>
+      <div class="pg-line"></div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="stats-row reveal">
+      <div class="stat-pill">
+        <span class="sp-val">71%</span>
+        <span class="sp-lbl">ML accuracy</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val">41K+</span>
+        <span class="sp-lbl">Chatbot users</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val">348%</span>
+        <span class="sp-lbl">YoY traffic</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val">$11K</span>
+        <span class="sp-lbl">/ qtr saved</span>
+      </div>
+    </div>
+
+    <!-- Skill categories -->
+    <div class="tiers-grid">
+
+      <!-- Languages -->
+      <div class="wii-card tier-card reveal rd1">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:var(--blue);box-shadow:0 0 8px rgba(46,143,228,0.5)"></span>
+          <span class="tier-label" style="color:var(--blue)">Languages</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-p">Python</span>
+          <span class="tp tp-p">JavaScript</span>
+          <span class="tp tp-p">TypeScript</span>
+          <span class="tp tp-p">Java</span>
+          <span class="tp tp-p">SQL</span>
+          <span class="tp tp-p">HTML / CSS</span>
+          <span class="tp tp-p">Bash</span>
+          <span class="tp tp-p">R</span>
+          <span class="tp tp-p">C</span>
+        </div>
+      </div>
+
+      <!-- Systems & Infrastructure -->
+      <div class="wii-card tier-card reveal rd2">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#2a8c30;box-shadow:0 0 8px rgba(42,140,48,0.45)"></span>
+          <span class="tier-label" style="color:#2a8c30">Systems &amp; Infrastructure</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-f">Linux</span>
+          <span class="tp tp-f">Docker</span>
+          <span class="tp tp-f">Kubernetes</span>
+          <span class="tp tp-f">Redis</span>
+          <span class="tp tp-f">Git</span>
+          <span class="tp tp-f">GitHub Actions</span>
+          <span class="tp tp-f">Terraform</span>
+          <span class="tp tp-f">AWS</span>
+          <span class="tp tp-f">GCP</span>
+          <span class="tp tp-f">Fly.io</span>
+          <span class="tp tp-f">Netlify</span>
+        </div>
+      </div>
+
+      <!-- Frameworks & Tools -->
+      <div class="wii-card tier-card reveal rd3">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#8040c0;box-shadow:0 0 8px rgba(128,64,192,0.45)"></span>
+          <span class="tier-label" style="color:#8040c0">Frameworks &amp; Tools</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">Flask</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">FastAPI</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">React</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">Node.js</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">REST APIs</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">gRPC</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">BeautifulSoup4</span>
+          <span class="tp tp-e" style="color:#8040c0;background:rgba(128,64,192,0.08);border-color:rgba(128,64,192,0.25)">pytest</span>
+        </div>
+      </div>
+
+      <!-- Data & Databases -->
+      <div class="wii-card tier-card reveal rd4">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#d08010;box-shadow:0 0 8px rgba(208,128,16,0.45)"></span>
+          <span class="tier-label" style="color:#d08010">Data &amp; Databases</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">Pandas</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">NumPy</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">scikit-learn</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">PyTorch</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">TensorFlow</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">NLP / VADER</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">OpenAI API</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">PostgreSQL</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">MySQL</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">MongoDB</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">DynamoDB</span>
+          <span class="tp" style="color:#d08010;background:rgba(208,128,16,0.08);border:1.5px solid rgba(208,128,16,0.25)">SQLite</span>
+        </div>
+      </div>
+
+      <!-- Analytics & Viz — full width -->
+      <div class="wii-card tier-card reveal rd1" style="grid-column:span 2;">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#0097a7;box-shadow:0 0 8px rgba(0,151,167,0.45)"></span>
+          <span class="tier-label" style="color:#0097a7">Analytics &amp; Visualization</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Tableau</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Power BI</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Google Analytics (GA4)</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Looker Studio</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Chart.js</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Excel</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">A/B Testing</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Search Console</span>
+          <span class="tp" style="color:#0097a7;background:rgba(0,151,167,0.08);border:1.5px solid rgba(0,151,167,0.25)">Prometheus</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="page.js"></script>
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+<script src="../chatbot.js"></script>
+</body>
+</html>
