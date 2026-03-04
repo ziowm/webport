@@ -507,4 +507,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) closePanel();
   });
+
+  // Auto-open on page load
+  setTimeout(openPanel, 1500);
 })();
