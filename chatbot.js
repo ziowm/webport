@@ -508,6 +508,6 @@
     if (e.key === 'Escape' && isOpen) closePanel();
   });
 
-  // Auto-open on page load
-  setTimeout(openPanel, 1500);
+  // Auto-open after Wii intro finishes (~4.5s) + a short pause
+  setTimeout(openPanel, 5500);
 })();
